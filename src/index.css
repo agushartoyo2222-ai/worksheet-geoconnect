@@ -1,0 +1,87 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Quicksand:wght@400;600;700&family=Caveat:wght@600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Quicksand", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fredoka", sans-serif;
+  --font-handwriting: "Caveat", cursive;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+/* Base resets & animations */
+body {
+  font-family: var(--font-sans);
+  background-color: #FDFCF7; /* Warm soft vanilla cream */
+  color: #1F2937;
+}
+
+/* Playful bubbly heading styles */
+.bubbly-text {
+  font-family: var(--font-display);
+  text-shadow: 2px 2px 0px rgba(126, 34, 206, 0.1);
+}
+
+.kawaii-card {
+  border-radius: 24px;
+  background-color: #FFFFFF;
+  border: 4px solid #F3E8FF;
+  box-shadow: 0 8px 0px 0px #F3E8FF;
+  transition: all 0.2s ease-in-out;
+}
+
+.kawaii-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 0px 0px #F3E8FF;
+}
+
+.kawaii-button {
+  font-family: var(--font-display);
+  border-radius: 16px;
+  transition: all 0.15s ease-in-out;
+}
+
+.kawaii-button:active {
+  transform: scale(0.95);
+}
+
+/* Print-optimized layout */
+@media print {
+  /* Hide default browser headers, footers, margins and side controls */
+  @page {
+    size: A4 portrait;
+    margin: 1cm;
+  }
+  
+  body {
+    background-color: #FFFFFF !important;
+    background-image: none !important;
+    color: #000000 !important;
+    font-size: 10pt !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .sheet-print {
+    display: block !important;
+    position: relative !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 0 20px 0 !important;
+    padding: 2.2cm 2.2cm 1.5cm 2.2cm !important; /* beautiful inner borders margins */
+    box-shadow: none !important;
+    border: none !important;
+    background: #FFFFFF !important;
+    page-break-after: always !important;
+    break-after: page !important;
+    height: 297mm !important; /* Force exact standard A4 height to separate pages */
+    box-sizing: border-box !important;
+  }
+
+  /* Force background colors to print correctly in PDF */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}

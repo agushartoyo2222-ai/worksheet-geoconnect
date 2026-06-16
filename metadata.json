@@ -1,0 +1,6 @@
+{
+  "name": "Worksheet GeoConnect",
+  "description": "Interactive cartesian translation math worksheet generator for junior high school teachers. Automatically calculate translations, preview Cartesian drawings, and export adorable high-quality printable MS Word (.docx) worksheets.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
